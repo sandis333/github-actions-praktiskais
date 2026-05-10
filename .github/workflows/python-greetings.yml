@@ -15,6 +15,7 @@ jobs:
   install-pip-deps:
     runs-on: self-hosted
     steps:
+      - uses: actions/checkout@v6
       - run: echo "Installing dependencies for python-greetings.."
         shell: bash
       - name: Install dependencies for python-greetings
@@ -25,6 +26,7 @@ jobs:
     needs: install-pip-deps
 
     steps:
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/deployToEnvironment
         with:
           environment-name: dev
@@ -35,6 +37,7 @@ jobs:
     needs: deploy-to-dev
 
     steps:
+      - uses: actions/checkout@v6
       - name: Run API tests on dev
         uses: ./.github/actions/runApiTests
         with:
@@ -45,6 +48,7 @@ jobs:
     needs: tests-on-dev
 
     steps:
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/deployToEnvironment
         with:
           environment-name: stg
@@ -55,6 +59,7 @@ jobs:
     needs: deploy-to-stg
 
     steps:
+      - uses: actions/checkout@v6
       - name: Run API tests on stg
         uses: ./.github/actions/runApiTests
         with:
@@ -65,6 +70,7 @@ jobs:
     needs: tests-on-stg
 
     steps:
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/deployToEnvironment
         with:
           environment-name: preprod
@@ -75,6 +81,7 @@ jobs:
     needs: deploy-to-preprod
 
     steps:
+      - uses: actions/checkout@v6
       - name: Run API tests on preprod
         uses: ./.github/actions/runApiTests
         with:
@@ -85,6 +92,7 @@ jobs:
     needs: tests-on-preprod
 
     steps:
+      - uses: actions/checkout@v6
       - uses: ./.github/actions/deployToEnvironment
         with:
           environment-name: prod
@@ -95,6 +103,7 @@ jobs:
     needs: deploy-to-prod
 
     steps:
+      - uses: actions/checkout@v6
       - name: Run API tests on prod
         uses: ./.github/actions/runApiTests
         with:
