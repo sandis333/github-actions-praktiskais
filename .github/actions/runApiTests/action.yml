@@ -1,0 +1,39 @@
+name: runApiTests
+description: Run API tests for selected environment
+
+inputs:
+  environment-name:
+    description: Environment name
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Show test info
+      run: echo "Running API tests on ${{ inputs.environment-name }} environment.."
+      shell: bash
+
+    - run: echo "Cloning course-js-api-framework repository for ${{ inputs.environment-name }} tests.."
+      shell: bash
+
+    - uses: actions/checkout@v6
+      with:
+        repository: mtararujs/course-js-api-framework
+
+    - name: List files
+      run: echo "Listing files in API test repository.."
+      shell: bash
+    - run: ls
+      shell: bash
+
+    - name: Install Node.js dependencies
+      run: echo "Installing Node.js test dependencies.."
+      shell: bash
+    - run: npm install
+      shell: bash
+
+    - name: Run greetings tests
+      run: echo "Running greetings API tests for ${{ inputs.environment-name }} environment.."
+      shell: bash
+    - run: npm run greetings greetings_${{ inputs.environment-name }}
+      shell: bash

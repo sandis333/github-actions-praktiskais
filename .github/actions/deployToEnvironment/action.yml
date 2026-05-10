@@ -1,0 +1,39 @@
+name: deployToEnvironment
+description: Deploy python-greetings to selected environment
+
+inputs:
+  environment-name:
+    description: Environment name
+    required: true
+
+  port:
+    description: Application port
+    required: true
+
+runs:
+  using: composite
+  steps:
+
+    - name: Show deployment info
+      run: echo "Deploying python-greetings to ${{ inputs.environment-name }} environment.."
+      shell: bash
+
+    - uses: ./installPipDeps
+
+    - name: Delete old PM2 process if exists
+      run: echo "Deleting old PM2 greetings-app-${{ inputs.environment-name }}, if it exists.."
+      shell: bash
+    - run: pm2 delete greetings-app-${{ inputs.environment-name }} || exit 0
+      shell: bash
+
+    - name: Start application with PM2
+      run: echo "Starting greetings-app-${{ inputs.environment-name }} on port ${{ inputs.port }}.."
+      shell: bash
+    - run: pm2 start app.py --name greetings-app-${{ inputs.environment-name }} --interpreter ./venv/bin/python -- --port ${{ inputs.port }}
+      shell: bash
+
+    - name: Show PM2 process list
+      run: echo "PM2 process list after deployment to ${{ inputs.environment-name }}:"
+      shell: bash
+    - run: pm2 list
+      shell: bash

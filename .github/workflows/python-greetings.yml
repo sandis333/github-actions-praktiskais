@@ -1,0 +1,101 @@
+# This is a basic workflow to help you get started with Actions
+
+name: python-greetings
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  install-pip-deps:
+    runs-on: self-hosted
+    steps:
+      - run: echo "Installing dependencies for python-greetings.."
+        shell: bash
+      - name: Install dependencies for python-greetings
+        uses: ./.github/actions/installPipDeps
+
+  deploy-to-dev:
+    runs-on: self-hosted
+    needs: install-pip-deps
+
+    steps:
+      - uses: ./.github/actions/deployToEnvironment
+        with:
+          environment-name: dev
+          port: 7001
+
+  tests-on-dev:
+    runs-on: self-hosted
+    needs: deploy-to-dev
+
+    steps:
+      - name: Run API tests on dev
+        uses: ./.github/actions/runApiTests
+        with:
+          environment-name: dev
+
+  deploy-to-stg:
+    runs-on: self-hosted
+    needs: tests-on-dev
+
+    steps:
+      - uses: ./.github/actions/deployToEnvironment
+        with:
+          environment-name: stg
+          port: 7002
+
+  tests-on-stg:
+    runs-on: self-hosted
+    needs: deploy-to-stg
+
+    steps:
+      - name: Run API tests on stg
+        uses: ./.github/actions/runApiTests
+        with:
+          environment-name: stg
+
+  deploy-to-preprod:
+    runs-on: self-hosted
+    needs: tests-on-stg
+
+    steps:
+      - uses: ./.github/actions/deployToEnvironment
+        with:
+          environment-name: preprod
+          port: 7003
+
+  tests-on-preprod:
+    runs-on: self-hosted
+    needs: deploy-to-preprod
+
+    steps:
+      - name: Run API tests on preprod
+        uses: ./.github/actions/runApiTests
+        with:
+          environment-name: preprod
+
+  deploy-to-prod:
+    runs-on: self-hosted
+    needs: tests-on-preprod
+
+    steps:
+      - uses: ./.github/actions/deployToEnvironment
+        with:
+          environment-name: prod
+          port: 7004
+
+  tests-on-prod:
+    runs-on: self-hosted
+    needs: deploy-to-prod
+
+    steps:
+      - name: Run API tests on prod
+        uses: ./.github/actions/runApiTests
+        with:
+          environment-name: prod

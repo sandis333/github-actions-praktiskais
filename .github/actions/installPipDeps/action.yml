@@ -1,0 +1,30 @@
+name: installPipDeps
+description: Install Python dependencies for python-greetings
+
+runs:
+  using: composite
+  steps:
+    - run: echo "Cloning python-greetings repository.."
+      shell: bash
+    - uses: actions/checkout@v6
+      with:
+        repository: mtararujs/python-greetings
+
+    - name: List files
+      run: echo "Listing files in repository.."
+      shell: bash
+    - run: ls
+      shell: bash
+
+    - name: Create Python virtual environment
+      run: echo "Creating Python virtual environment.."
+      shell: bash
+    - run: python3 -m venv venv
+      shell: bash
+
+    - name: Install required Python packages
+      run: echo "Installing required Python packages.."
+      shell: bash
+    - run: ./venv/bin/python -m pip install -r requirements.txt
+      shell: bash
+    
