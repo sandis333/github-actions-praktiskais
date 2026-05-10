@@ -18,7 +18,7 @@ runs:
       run: echo "Deploying python-greetings to ${{ inputs.environment-name }} environment.."
       shell: bash
 
-    - uses: ./installPipDeps
+    - uses: ./.github/actions/installPipDeps
 
     - name: Delete old PM2 process if exists
       run: echo "Deleting old PM2 greetings-app-${{ inputs.environment-name }}, if it exists.."
@@ -29,7 +29,7 @@ runs:
     - name: Start application with PM2
       run: echo "Starting greetings-app-${{ inputs.environment-name }} on port ${{ inputs.port }}.."
       shell: bash
-    - run: pm2 start app.py --name greetings-app-${{ inputs.environment-name }} --interpreter ./venv/bin/python -- --port ${{ inputs.port }}
+    - run: pm2 start python-greetings/app.py --name greetings-app-${{ inputs.environment-name }} --interpreter python-greetings/venv/bin/python -- --port ${{ inputs.port }}
       shell: bash
 
     - name: Show PM2 process list

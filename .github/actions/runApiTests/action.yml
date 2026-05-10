@@ -19,11 +19,12 @@ runs:
     - uses: actions/checkout@v6
       with:
         repository: mtararujs/course-js-api-framework
+        path: course-js-api-framework
 
     - name: List files
       run: echo "Listing files in API test repository.."
       shell: bash
-    - run: ls
+    - run: ls course-js-api-framework
       shell: bash
 
     - name: Install Node.js dependencies
@@ -31,9 +32,11 @@ runs:
       shell: bash
     - run: npm install
       shell: bash
+      working-directory: course-js-api-framework
 
     - name: Run greetings tests
       run: echo "Running greetings API tests for ${{ inputs.environment-name }} environment.."
       shell: bash
     - run: npm run greetings greetings_${{ inputs.environment-name }}
       shell: bash
+      working-directory: course-js-api-framework
