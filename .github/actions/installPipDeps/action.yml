@@ -9,22 +9,23 @@ runs:
     - uses: actions/checkout@v6
       with:
         repository: mtararujs/python-greetings
+        path: python-greetings
 
     - name: List files
       run: echo "Listing files in repository.."
       shell: bash
-    - run: ls
+    - run: ls python-greetings
       shell: bash
 
     - name: Create Python virtual environment
       run: echo "Creating Python virtual environment.."
       shell: bash
-    - run: python3 -m venv venv
+    - run: python3 -m venv python-greetings/venv
       shell: bash
 
     - name: Install required Python packages
       run: echo "Installing required Python packages.."
       shell: bash
-    - run: ./venv/bin/python -m pip install -r requirements.txt
+    - run: python-greetings/venv/bin/python -m pip install -r python-greetings/requirements.txt
       shell: bash
     
